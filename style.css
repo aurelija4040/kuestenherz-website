@@ -385,3 +385,68 @@ footer a:hover { color: var(--white); text-decoration: underline; }
     .checkbox-grid { grid-template-columns: 1fr; }
     .legal-content { padding: 35px 22px; }
 }
+
+/* --- LEGAL PAGES (Impressum & Datenschutz) --- */
+.legal-section {
+    padding: 140px 5% 100px;
+    background: var(--white);
+}
+
+.legal-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.legal-container h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary-dark);
+    margin-bottom: 30px;
+}
+
+.legal-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--primary-dark);
+    margin-top: 35px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary-light);
+}
+
+.legal-container p,
+.legal-container ul {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.legal-container ul {
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.legal-container ul li {
+    margin-bottom: 6px;
+    color: var(--text-muted);
+}
+
+.legal-container a {
+    color: var(--primary-light);
+    text-decoration: none;
+}
+
+.legal-container a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile spacing for legal pages */
+@media (max-width: 900px) {
+    .legal-section {
+        padding: 120px 5% 80px;
+    }
+
+    .legal-container h1 {
+        font-size: 2rem;
+    }
+}
