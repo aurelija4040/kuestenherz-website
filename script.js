@@ -3,7 +3,7 @@
 // ==========================================
 // REPLACE these with your actual Supabase credentials from Step 1
 const SUPABASE_URL = 'https://tsjxtqsaevcwhjnnaune.supabase.co';
-const SUPABASE_ANON_KEY =sb_publishable_0njlWi7sachPRyWGARiYeQ_trlEDPxx;
+const SUPABASE_ANON_KEY = 'sb_publishable_0njlWi7sachPRyWGARiYeQ_trlEDPxx';
 
 // Initialize Supabase client
 const { createClient } = supabase;
