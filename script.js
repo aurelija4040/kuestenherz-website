@@ -1,10 +1,11 @@
 // ==========================================
 // 1. SUPABASE DATABASE CONFIGURATION
 // ==========================================
-// ⚠️ REPLACE these with the values from your existing script.js
-const SUPABASE_URL = 'https://your-project-id.supabase.co';
-const SUPABASE_ANON_KEY = 'your-anon-public-key-here';
+// REPLACE these with your actual Supabase credentials from Step 1
+const SUPABASE_URL = 'https://tsjxtqsaevcwhjnnaune.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_0njlWi7sachPRyWGARiYeQ_trlEDPxx';
 
+// Initialize Supabase client
 const { createClient } = supabase;
 const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -27,53 +28,18 @@ function openTab(tabName, btn) {
 }
 
 // ==========================================
-// 3. LEGAL OVERLAY (IMPRESSUM / DATENSCHUTZ)
-// ==========================================
-function openLegal(type) {
-    document.getElementById('impressumContent').style.display =
-        (type === 'impressum') ? 'block' : 'none';
-    document.getElementById('datenschutzContent').style.display =
-        (type === 'datenschutz') ? 'block' : 'none';
-
-    const overlay = document.getElementById('legalOverlay');
-    overlay.classList.add('open');
-    overlay.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-
-    // Deep-link: so the user can share/bookmark #impressum or #datenschutz
-    history.replaceState(null, '', '#' + type);
-}
-
-function closeLegal() {
-    document.getElementById('legalOverlay').classList.remove('open');
-    document.body.style.overflow = '';
-    history.replaceState(null, '', location.pathname + location.search);
-}
-
-// Close overlay with Escape key
-document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeLegal();
-});
-
-// Open overlay if the URL already contains #impressum or #datenschutz
-window.addEventListener('load', function () {
-    if (location.hash === '#impressum') openLegal('impressum');
-    if (location.hash === '#datenschutz') openLegal('datenschutz');
-});
-
-// ==========================================
-// 4. FORM SUBMISSION
+// FORM SUBMISSION TO DATABASE
 // ==========================================
 document.getElementById('enquiryForm').addEventListener('submit', async function (e) {
     e.preventDefault();
 
     const btn = document.getElementById('submitBtn');
 
-    // Collect all checked services into an array
+    // 1. Collect all checked services into an array
     const checkboxes = document.querySelectorAll('input[name="dienstleistungen"]:checked');
     const selectedServices = Array.from(checkboxes).map(cb => cb.value);
 
-    // Validation: at least one service
+    // 2. Validation: Ensure at least one service is selected
     if (selectedServices.length === 0) {
         alert("Bitte wählen Sie mindestens eine Dienstleistung aus.");
         return;
@@ -82,32 +48,58 @@ document.getElementById('enquiryForm').addEventListener('submit', async function
     btn.innerText = "Wird gesendet...";
     btn.disabled = true;
 
+    // 3. Gather all form data (matching the German SQL column names)
     const formData = {
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
         telefon: document.getElementById('phone').value,
-        dienstleistungen: selectedServices,
+        dienstleistungen: selectedServices, // The array of selected services
         nachricht: document.getElementById('message').value
     };
 
     try {
+        // 4. Insert data into Supabase (matching the German table name 'anfragen')
         const { data, error } = await supabaseClient
             .from('anfragen')
             .insert([formData]);
 
         if (error) throw error;
 
-        console.log("Daten erfolgreich gesendet!", data);
-
-        document.getElementById('enquiryForm').style.display = 'none';
-        const successDiv = document.getElementById('formSuccess');
-        successDiv.style.display = 'block';
-        successDiv.scrollIntoView({ behavior: 'smooth' });
+        // Success state
+        this.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
 
     } catch (error) {
         console.error('Error saving to database:', error);
-        alert("Datenbank-Fehler: " + error.message);
+        // THIS IS THE NEW LINE:
+        alert("Datenbank-Fehler: " + error.message); 
+        
         btn.innerText = "Kostenlos anfragen";
         btn.disabled = false;
     }
+
+    // ... inside your form submit event listener ...
+
+const formData = {
+    name: document.getElementById('name').value,
+    // ... other fields
+};
+
+console.log('Supabase URL:', SUPABASE_URL);
+console.log('Submitting formData:', formData);
+
+try {
+    const { data, error } = await supabaseClient
+        .from('anfragen')
+        .insert([formData]);
+
+    console.log('Supabase response data:', data);
+    console.log('Supabase response error:', error);
+
+    if (error) throw error;
+    // ... success handling
+} catch (error) {
+    console.error('Full error object:', error);
+    // ... your current error handling
+}
 });
