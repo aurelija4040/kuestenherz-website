@@ -1,8 +1,8 @@
 // ==========================================
 // 1. SUPABASE DATABASE CONFIGURATION
 // ==========================================
-const SUPABASE_URL = 'https://tsjxtqsaevcwhjnnaune.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_0njlWi7sachPRyWGARiYeQ_trlEDPxx';
+const SUPABASE_URL = 'https://znsyddhfqdiejkqukekf.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_yEIOgwKiFZ9cHk2LcGJWVg_W7frEwqM';
 
 const { createClient } = supabase;
 const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
