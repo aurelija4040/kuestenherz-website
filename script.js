@@ -1,11 +1,9 @@
 // ==========================================
 // 1. SUPABASE DATABASE CONFIGURATION
 // ==========================================
-// REPLACE these with your actual Supabase credentials from Step 1
 const SUPABASE_URL = 'https://tsjxtqsaevcwhjnnaune.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_0njlWi7sachPRyWGARiYeQ_trlEDPxx';
 
-// Initialize Supabase client
 const { createClient } = supabase;
 const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -28,7 +26,45 @@ function openTab(tabName, btn) {
 }
 
 // ==========================================
-// FORM SUBMISSION TO DATABASE
+// 3. LEGAL MODALS (Impressum & Datenschutz)
+// ==========================================
+function openLegal(type) {
+    const modal = document.getElementById('legalModal');
+    const body = document.getElementById('legalModalBody');
+    const template = document.getElementById('tpl-' + type);
+
+    if (!modal || !body || !template) return;
+
+    body.innerHTML = '';
+    body.appendChild(template.content.cloneNode(true));
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLegal() {
+    const modal = document.getElementById('legalModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// Modal schließen bei Klick auf den Hintergrund
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('legalModal');
+    if (modal) {
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeLegal();
+        });
+    }
+
+    // ESC-Taste schließt das Modal
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLegal();
+    });
+});
+
+// ==========================================
+// 4. FORM SUBMISSION TO DATABASE
 // ==========================================
 document.getElementById('enquiryForm').addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -48,17 +84,17 @@ document.getElementById('enquiryForm').addEventListener('submit', async function
     btn.innerText = "Wird gesendet...";
     btn.disabled = true;
 
-    // 3. Gather all form data (matching the German SQL column names)
+    // 3. Gather all form data
     const formData = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        telefon: document.getElementById('phone').value,
-        dienstleistungen: selectedServices, // The array of selected services
-        nachricht: document.getElementById('message').value
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        telefon: document.getElementById('phone').value.trim(),
+        dienstleistungen: selectedServices,
+        nachricht: document.getElementById('message').value.trim()
     };
 
     try {
-        // 4. Insert data into Supabase (matching the German table name 'anfragen')
+        // 4. Insert data into Supabase
         const { data, error } = await supabaseClient
             .from('anfragen')
             .insert([formData]);
@@ -71,9 +107,18 @@ document.getElementById('enquiryForm').addEventListener('submit', async function
 
     } catch (error) {
         console.error('Error saving to database:', error);
-        // THIS IS THE NEW LINE:
-        alert("Datenbank-Fehler: " + error.message); 
-        
+
+        // Freundlichere Fehlermeldung mit konkretem Hinweis
+        let userMessage = "Es gab ein technisches Problem beim Speichern Ihrer Anfrage. " +
+            "Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt per Telefon/E-Mail.";
+
+        if (error.code === '42501' || (error.message && error.message.includes('row-level security'))) {
+            userMessage = "Die Anfrage konnte nicht gespeichert werden, weil die Datenbankberechtigungen " +
+                "noch nicht vollständig eingerichtet sind. Bitte kontaktieren Sie uns vorübergehend " +
+                "direkt per Telefon oder E-Mail.";
+        }
+
+        alert(userMessage);
         btn.innerText = "Kostenlos anfragen";
         btn.disabled = false;
     }

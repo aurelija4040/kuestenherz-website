@@ -299,3 +299,111 @@ footer { background: #061829; color: #8892B0; text-align: center; padding: 30px 
     .nav-links { display: none; }
     .checkbox-grid { grid-template-columns: 1fr; } 
 }
+
+/* --- LEGAL MODAL (Impressum & Datenschutz) --- */
+.legal-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(10, 37, 64, 0.75);
+    backdrop-filter: blur(4px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+}
+
+.legal-modal.open {
+    display: flex;
+}
+
+.legal-modal-content {
+    background: var(--white);
+    color: var(--text-main);
+    max-width: 800px;
+    width: 100%;
+    border-radius: var(--radius);
+    padding: 40px 45px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.3s ease-out;
+    line-height: 1.7;
+}
+
+.legal-modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-dark);
+    font-size: 2rem;
+    margin-bottom: 20px;
+    padding-right: 30px;
+}
+
+.legal-modal-content p {
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    color: #3a3a3a;
+}
+
+.legal-modal-content a {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+.legal-modal-content strong {
+    color: var(--primary-dark);
+}
+
+.legal-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--primary-dark);
+    transition: var(--transition);
+}
+
+.legal-modal-close:hover {
+    color: var(--primary-light);
+    transform: scale(1.1);
+}
+
+/* Footer-Links */
+.footer-legal {
+    margin-bottom: 12px;
+}
+
+.legal-link {
+    background: none;
+    border: none;
+    color: #8892B0;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: var(--transition);
+    font-family: inherit;
+    padding: 0;
+}
+
+.legal-link:hover {
+    color: var(--white);
+}
+
+.legal-sep {
+    color: #4a5a6a;
+    margin: 0 8px;
+}
+
+@media (max-width: 600px) {
+    .legal-modal-content {
+        padding: 30px 22px;
+    }
+    .legal-modal-content h2 {
+        font-size: 1.6rem;
+    }
+}
